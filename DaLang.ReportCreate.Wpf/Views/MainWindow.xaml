@@ -1,0 +1,25 @@
+﻿<Window x:Class="DaLang.ReportCreate.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DaLang.ReportCreate.Views"
+        xmlns:vm="clr-namespace:DaLang.ReportCreate.ViewModels"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Grid>
+        <ui:DataGrid ItemsSource="{Binding ViewModelBase.Exams, Mode=TwoWay}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="条码" Binding="{Binding Barcode}" Width="Auto"/>
+                <DataGridTextColumn Header="检测日期" Binding="{Binding TestDate,StringFormat='yyyy-MM-dd'}" Width="Auto"/>
+                <DataGridTextColumn Header="专业组" Binding="{Binding GroupName}" Width="Auto"/>
+                <DataGridTextColumn Header="样本号" Binding="{Binding SampleNo}" Width="Auto"/>
+                <DataGridTextColumn Header="姓名" Binding="{Binding PatientName}" Width="Auto"/>
+                <DataGridTextColumn Header="状态" Binding="{Binding ProcessStatusName}" Width="Auto"/>
+            </DataGrid.Columns>
+        </ui:DataGrid>
+    </Grid>
+</Window>

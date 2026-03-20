@@ -1,0 +1,30 @@
+{
+  "OssConfig": {
+    //本地上传配置
+    "LocalUploadConfig": {
+      //上传目录
+      "Directory": "report",
+      //日期目录
+      "DateTimeDirectory": "yyyy/MM/dd",
+      "Md5": false,
+      //文件最大大小
+      "MaxSize": 104857600,
+      //包含文件拓展名列表
+      "IncludeExtension": [ ".xls", ".xlsx", ".jpg", ".jpeg", ".gif", ".png" ],
+      //排除文件拓展名列表
+      "ExcludeExtension": [ ".exe", ".dll", ".jar", ".aspx", ".ashx", ".lib", ".so", ".zip", ".rar" ]
+    },
+    //文件存储供应商
+    "Provider": "Minio",
+    "Endpoint": "127.0.0.1:9002",
+    "Region": "",
+    "AccessKey": "dlims",
+    "SecretKey": "dlimsabc123,",
+    "IsEnableHttps": false,
+    "IsEnableCache": true,
+    "BucketName": "dlims",
+    "Url": "", //文件外链
+    "Md5": false,
+    "Enable": true
+  }
+}

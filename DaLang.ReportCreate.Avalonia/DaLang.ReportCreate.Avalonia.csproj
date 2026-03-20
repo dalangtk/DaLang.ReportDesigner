@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+		<DefineConstants>$(DefineConstants);IsAvalonia</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Folder Include="Models\" />
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.0.13" />
+		<PackageReference Include="Avalonia.Controls.DataGrid" Version="11.0.13" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.0.13" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.0.13" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.0.13" />
+		<!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+		<PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.0.13" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.2" />
+		<PackageReference Include="NLog" Version="6.0.7" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+		<PackageReference Include="Stimulsoft.Reports.Avalonia" Version="2026.1.2" />
+		<PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\DaLang.Report.Entity\DaLang.Report.Entity.csproj" />
+		<ProjectReference Include="..\DaLang.Report.IService\DaLang.Report.IService.csproj" />
+		<ProjectReference Include="..\DaLang.Report.Service\DaLang.Report.Service.csproj" />
+		<ProjectReference Include="..\DaLang.Report.Utils\DaLang.Report.Utils.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="nlog.config">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<Import Project="..\DaLang.ViewModel.Shared\DaLang.ViewModel.Shared.projitems" Label="Shared" />
+</Project>

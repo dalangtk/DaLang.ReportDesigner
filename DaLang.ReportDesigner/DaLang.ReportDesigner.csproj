@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<RootNamespace>DaLang.ReportDesigner</RootNamespace>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Assets\favicon.ico</ApplicationIcon>
+		<BaseOutputPath></BaseOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Azure.Identity" Version="1.17.1" />
+	  <PackageReference Include="log4net" Version="3.3.0" />
+	  <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="8.0.100" />
+	  <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3650.58" />
+	  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+	  <PackageReference Include="MudBlazor" Version="8.15.0" />
+	  <PackageReference Include="Stimulsoft.Reports.Wpf" Version="2023.1.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\DaLang.Report.Entity\DaLang.Report.Entity.csproj" />
+	  <ProjectReference Include="..\DaLang.Report.IService\DaLang.Report.IService.csproj" />
+	  <ProjectReference Include="..\DaLang.Report.Service\DaLang.Report.Service.csproj" />
+	  <ProjectReference Include="..\DaLang.Report.Utils\DaLang.Report.Utils.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Resource\Localization\zh-CHS.xml">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Assets\favicon.ico"></Resource>
+	</ItemGroup>
+</Project>

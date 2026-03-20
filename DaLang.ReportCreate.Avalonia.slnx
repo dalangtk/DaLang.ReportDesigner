@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="DaLang.Report.Entity/DaLang.Report.Entity.csproj" />
+  <Project Path="DaLang.Report.IService/DaLang.Report.IService.csproj" />
+  <Project Path="DaLang.Report.Service/DaLang.Report.Service.csproj" />
+  <Project Path="DaLang.Report.Utils/DaLang.Report.Utils.csproj" />
+  <Project Path="DaLang.ReportCreate.Avalonia/DaLang.ReportCreate.Avalonia.csproj" Id="816c89a1-8ee0-4d0a-a040-fa2ccf8d1d9e" />
+  <Project Path="DaLang.ViewModel.Shared/DaLang.ViewModel.Shared.shproj" Id="f9b5e413-8701-45e5-918b-b63b1ad0a97f" />
+</Solution>

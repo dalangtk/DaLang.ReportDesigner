@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<DefineConstants>$(DefineConstants);IsWpf</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Mapster" Version="7.4.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
+		<PackageReference Include="NLog" Version="6.0.7" />
+		<PackageReference Include="Stimulsoft.Reports.Wpf" Version="2023.1.1" />
+		<PackageReference Include="WPF-UI" Version="4.2.0" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+		<PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\DaLang.Report.Entity\DaLang.Report.Entity.csproj" />
+		<ProjectReference Include="..\DaLang.Report.IService\DaLang.Report.IService.csproj" />
+		<ProjectReference Include="..\DaLang.Report.Service\DaLang.Report.Service.csproj" />
+		<ProjectReference Include="..\DaLang.Report.Utils\DaLang.Report.Utils.csproj" />
+	</ItemGroup>
+
+	<Import Project="..\DaLang.ViewModel.Shared\DaLang.ViewModel.Shared.projitems" Label="Shared" />
+</Project>

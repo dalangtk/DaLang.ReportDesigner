@@ -1,0 +1,116 @@
+﻿@using System.Text.RegularExpressions
+@using DaLang.Report.Entity.Entities
+@using DaLang.Report.IService
+@inject IReportTempService _templateService
+
+<MudDialog>
+    <DialogContent>
+        <MudGrid>
+            <MudItem xs="12" sm="12">
+                <MudPaper Class="pa-4">
+                    <MudForm @ref="form" @bind-IsValid="@success" @bind-Errors="@errors">
+                        <MudTextField T="string" Label="模板代码" @bind-Value="Template.TemplateCode" Required="true" RequiredError="TemplateCode is required!" Clearable />
+                        <MudTextField T="string" Label="模板名称" @bind-Value="Template.TemplateName" Required="true" RequiredError="TemplateName is required!" />
+                        <MudTextField T="string" Label="模板描述" @bind-Value="Template.TemplateDescription" Required="true" RequiredError="TemplateDescription is required!" />
+                        <MudTextField T="string" Label="组别" @bind-Value="Template.GroupCode" />
+                        <MudTextField T="string" Label="客户" @bind-Value="Template.HospitalCode" />
+                        <MudTextField T="string" Label="目的" @bind-Value="Template.PurCodes" />
+                        <MudTextField T="string" Label="项目" @bind-Value="Template.ItemCodes" />
+                        <MudTextField T="string" Label="样本号" @bind-Value="Template.SampleNoSymbols" />
+                        <MudTextField T="string" Label="性别" @bind-Value="Template.GenderCode" />
+                        <MudCheckBox T="bool" Label="子报表" @bind-Value="Template.IsSubTemplate" />
+                        <MudCheckBox T="bool" Label="启用" @bind-Value="Template.IsValid" />
+                    </MudForm>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Ok">OK</MudButton>
+        @if (ShowCancel)
+        {
+            <MudButton OnClick="Cancel">Cancel</MudButton>
+        }
+    </DialogActions>
+</MudDialog>
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public string ContentText { get; set; }
+    [Parameter]
+    public bool ShowCancel { get; set; } = false;
+    [Parameter]
+    public ReportTemplate Template { get; set; } = null;
+
+    private void Ok() => SaveTemplate();
+    private void Cancel() => MudDialog.Cancel();
+
+    private bool success;
+    private string[] errors = { };
+    MudForm form;
+
+    public TemplateEditForm()
+    {
+        if (Template == null)
+            Template = new ReportTemplate();
+    }
+
+    private async Task SaveTemplate()
+    {
+        try
+        {
+            await form.Validate();
+            if (success)
+            {
+                var errMsg = string.Empty;
+
+                if (Template.Id > 0)
+                {
+                    var ret = await _templateService.UpdateTemplate(Template);
+                    if (ret.Success)
+                    {
+                        MudDialog.Close(DialogResult.Ok(true));
+                    }
+                    else
+                    {
+                        errMsg = ret.Msg;
+                    }
+                }
+                else
+                {
+                    var ret = await _templateService.AddTemplate(Template);
+                    if (ret.Success)
+                    {
+                        MudDialog.Close(DialogResult.Ok(true));
+                    }
+                    else
+                    {
+                        errMsg = ret.Msg;
+                    }
+                }
+                if (!string.IsNullOrWhiteSpace(errMsg))
+                    await OpenDialogAsync(errMsg);
+
+            }
+        }
+        catch (Exception ex)
+        {
+            await OpenDialogAsync(ex.Message);
+        }
+    }
+    private Task OpenDialogAsync(string msg)
+    {
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = true
+        };
+        var parameters = new DialogParameters<MyDialog>
+        {
+            { x => x.ContentText, msg },
+             { x => x.ShowCancel, false },
+        };
+        return DialogService.ShowAsync<MyDialog>("消息", parameters, options);
+    }
+}

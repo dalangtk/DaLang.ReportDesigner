@@ -1,0 +1,94 @@
+﻿@page "/login"
+@using DaLang.Report.IService
+@using DaLang.ReportDesigner
+@using DaLang.Report.Entity.Dtos
+@using DaLang.Report.Utils
+@using System.ComponentModel.DataAnnotations
+@using DaLang.ReportDesigner.Components
+
+<div class="login">
+    @if (show)
+    {
+        <EditForm class="ef" Model="@model" OnValidSubmit="OnValidSubmit">
+            <DataAnnotationsValidator />
+            <MudCard>
+                <MudCardContent>
+                    <MudTextField @bind-Value="model.UserName"
+                                  For="@(() => model.UserName)"
+                                  Immediate="true"
+                                  Label="UserName" />
+
+                    <MudTextField @bind-Value="model.Password"
+                                  For="@(() => model.Password)"
+                                  Immediate="true"
+                                  Label="Password" />
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto" OnClick="HandleLogin">Login</MudButton>
+                </MudCardActions>
+            </MudCard>
+        </EditForm>
+    }
+</div>
+
+@code {
+    bool success;
+    bool show = true;
+    private readonly LoginInput model = new LoginInput();
+    [Inject] public IAuthService AccountService { get; set; }
+    [Inject] public MainWindow _mainWindow { get; set; }
+
+    private void OnValidSubmit(EditContext context)
+    {
+        success = true;
+        StateHasChanged();
+    }
+    public async Task HandleLogin()
+    {
+        //show = false;
+        // Navigation.NavigateTo("/main");
+        // return;
+        try
+        {
+            var ret = await AccountService.LoginAsync(model);
+            if (ret.Success)
+            {
+                show = false;
+                GlobalConsts.Token = ret.Data.Token;
+                Navigation.NavigateTo("/main");
+            }
+            else
+            {
+                await OpenDialogAsync(ret.Msg);
+            }
+        }
+        catch (Exception e)
+        {
+            await OpenDialogAsync(e.Message);
+        }
+    }
+    private Task OpenDialogAsync(string msg)
+    {
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = true
+        };
+        var parameters = new DialogParameters<MyDialog>
+        {
+            { x => x.ContentText, msg },
+             { x => x.ShowCancel, false },
+        };
+        return DialogService.ShowAsync<MyDialog>("消息", parameters, options);
+    }
+}
+<style>
+    .login {
+        margin: 0 auto;
+        width: 70%;
+        height:200px;
+    }
+
+    .ef {
+        margin: 0 auto;
+    }
+</style>

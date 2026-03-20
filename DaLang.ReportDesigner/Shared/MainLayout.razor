@@ -1,0 +1,28 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+
+<div class="maincontainer">
+    @Body
+</div>
+
+
+<style>
+    .maincontainer {
+        width: 100vw;
+        height: 100vh;
+        padding: 10px;
+    }
+</style>
+@code {
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateTo("/login");
+        base.OnInitialized();
+    }
+}

@@ -1,0 +1,55 @@
+@page "/main"
+@using DaLang.Report.Entity
+
+<div>
+    <MudDataGrid Bordered="true"
+                 Dense="true"
+                 HorizontalScrollbar="true"
+                 Items="@Items"
+                 class="templatetable"
+                 Filterable="false"
+                 SortMode="@SortMode.None"
+                 Groupable="false"
+                 Loading="_loading">
+        <ToolBarContent>
+            <MudTextField T="string" ValueChanged="@(s => { })" Placeholder="Search" Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Small" Class="mt-0">
+            </MudTextField>
+            <MudSpacer />
+            <div style="width:320px;display:flex">
+                <MudTextField @bind-Value="_examInfoId" Clearable="true" Label="exam id" Variant="Variant.Text"></MudTextField>
+                <MudButton class="ml-2" Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" OnClick="RefreshTemplate">刷新</MudButton>
+                <MudButton class="ml-2" Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" OnClick="AddTemplate">新增</MudButton>
+            </div>
+        </ToolBarContent>
+        <Columns>
+            <PropertyColumn Title="代码" Property="x => x.TemplateCode" />
+            <PropertyColumn Title="名称" Property="x => x.TemplateName" />
+            <PropertyColumn Title="描述" Property="x => x.TemplateDescription" />
+            <PropertyColumn Title="组别" Property="x => x.GroupCode" />
+            <PropertyColumn Title="客户" Property="x => x.HospitalCode" />
+            <PropertyColumn Title="目的" Property="x => x.PurCodes" />
+            <PropertyColumn Title="项目" Property="x => x.ItemCodes" />
+            <PropertyColumn Title="子报表" Property="x => x.IsSubTemplate" />
+            <PropertyColumn Title="Id" Property="x => x.Id" />
+            <TemplateColumn CellClass="d-flex justify-end">
+                <CellTemplate>
+                    <MudStack Row>
+                        <MudButton Size="@Size.Small" Variant="@Variant.Filled" Color="@Color.Primary" OnClick="@(() => EditTemplate(context.Item))">编辑</MudButton>
+                        <MudButton Size="@Size.Small" Variant="@Variant.Filled" Color="@Color.Primary" OnClick="@(() => DesignTemplate(context.Item))">设计</MudButton>
+                        <MudButton Size="@Size.Small" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => DeleteTemplate(context.Item))">删除</MudButton>
+                        <MudButton Size="@Size.Small" Variant="@Variant.Filled" Color="@Color.Primary" OnClick="@(() => CopyTemplate(context.Item))">复制</MudButton>
+                    </MudStack>
+                </CellTemplate>
+            </TemplateColumn>
+        </Columns>
+    </MudDataGrid>
+</div>
+
+<style>
+    .templatetable {
+        height: CALC(100vh - 30px)
+    }
+
+</style>
+
