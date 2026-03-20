@@ -17,7 +17,7 @@ public class LoginInput
     /// </summary>
     [Required(ErrorMessage = "密码不能为空")]
     [NotNull]
-    public string Password { get; set; } = "1";
+    public string Password { get; set; } = "";
 
     /// <summary>
     /// 密码键
